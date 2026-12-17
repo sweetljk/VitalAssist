@@ -8,7 +8,7 @@ import fi.dy.masa.malilib.config.IConfigBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
-import fi.dy.masa.malilib.gui.button.IButtonActionListener;
+import fi.dy.masa.malilib.gui.button.IButtonActionHandler;
 import fi.dy.masa.malilib.gui.widgets.WidgetListConfigOptions;
 import fi.dy.masa.malilib.util.StringUtils;
 import net.minecraft.client.Minecraft;
@@ -149,7 +149,7 @@ public class ConfigUi extends GuiConfigsBase {
     @Override
     protected WidgetListConfigOptions createListWidget(int x, int y) {
         return new ActionButtonConfigList(x, y, this.getBrowserWidth(), this.getBrowserHeight(),
-                this.getConfigWidth(), 0F, this.useKeybindSearch(), this);
+                this.getConfigWidth(), this.useKeybindSearch(), this);
     }
 
     private static ImmutableList<IConfigBase> createAllViewConfigs() {
@@ -229,7 +229,7 @@ public class ConfigUi extends GuiConfigsBase {
         }
     }
 
-    private static class ButtonListener implements IButtonActionListener {
+    private static class ButtonListener implements IButtonActionHandler {
         private final ConfigUi parent;
         private final Tab tab;
 
@@ -239,11 +239,12 @@ public class ConfigUi extends GuiConfigsBase {
         }
 
         @Override
-        public void actionPerformedWithButton(ButtonBase button, int mouseButton) {
+        public boolean handleAction(ButtonBase button, int mouseButton) {
             ConfigUi.tab = this.tab;
             this.parent.reCreateListWidget();
             Objects.requireNonNull(this.parent.getListWidget()).resetScrollbarPosition();
             this.parent.initGui();
+            return true;
         }
     }
 

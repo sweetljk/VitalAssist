@@ -3,16 +3,20 @@ package com.sweetljk.vitalassist.feature;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import fi.dy.masa.malilib.util.data.Color4f;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState;
+import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.material.FluidIds;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -20,6 +24,8 @@ import net.minecraft.world.phys.Vec3;
 import com.sweetljk.vitalassist.config.Configs;
 
 public final class PearlTrajectoryRenderer {
+    private record Trajectory(Vec3[] points, Vec3 hit, Color4f color) {}
+    private static final RenderStateDataKey<Trajectory> TRAJECTORY = RenderStateDataKey.create();
     private static final Vec3[] POINTS = new Vec3[120];
     private static Vec3 simulatorPos = Vec3.ZERO;
     private static Vec3 simulatorVelocity = Vec3.ZERO;
@@ -30,18 +36,27 @@ public final class PearlTrajectoryRenderer {
     }
 
     public static void init() {
-        LevelRenderEvents.AFTER_SOLID_FEATURES.register(PearlTrajectoryRenderer::render);
+        LevelExtractionEvents.END_EXTRACTION.register(PearlTrajectoryRenderer::extractTrajectory);
+        LevelRenderEvents.COLLECT_SUBMITS.register(PearlTrajectoryRenderer::renderTrajectory);
     }
 
-    private static void render(LevelRenderContext context) {
+    private static void extractTrajectory(LevelExtractionContext context) {
         Minecraft client = Minecraft.getInstance();
         if (!Configs.PEARL_TRAJECTORY.getBooleanValue() || client.player == null || client.level == null) return;
         if (client.player.getMainHandItem().getItem() != Items.ENDER_PEARL && client.player.getOffhandItem().getItem() != Items.ENDER_PEARL) return;
 
         buildTrajectory(client);
-        if (pointCount > 1) {
-            renderTrajectory(context, Configs.PEARL_TRAJECTORY_COLOR.getColor());
+        if (pointCount <= 1) return;
+
+        // 26.4 在提取阶段读取世界，只把本帧的相机相对坐标和颜色交给绘制阶段。
+        Vec3 camera = context.levelState().cameraRenderState.pos;
+        Vec3[] points = new Vec3[pointCount];
+        for (int i = 0; i < pointCount; i++) {
+            points[i] = POINTS[i].subtract(camera);
         }
+        Vec3 hit = hitPos == null ? null : hitPos.subtract(camera);
+        ((FabricRenderState) context.levelState()).setData(TRAJECTORY,
+                new Trajectory(points, hit, Configs.PEARL_TRAJECTORY_COLOR.getColor()));
     }
 
     private static void buildTrajectory(Minecraft client) {
@@ -97,18 +112,15 @@ public final class PearlTrajectoryRenderer {
 
     private static boolean isTouchingWater(Minecraft client) {
         BlockPos pos = BlockPos.containing(simulatorPos);
-        return client.level.getFluidState(pos).is(FluidTags.WATER);
+        return client.level.getFluidState(pos).is(FluidIds.WATER);
     }
 
-    private static void renderTrajectory(LevelRenderContext context, Color4f color) {
-        Vec3 camera = context.levelState().cameraRenderState.pos;
-        // 26.2 的渲染改成了「提交自定义几何」：顶点在提交时按相机相对坐标给出，
-        // 由 SubmitNodeCollector 在本帧的渲染阶段统一绘制。
-        Vec3[] points = new Vec3[pointCount];
-        for (int i = 0; i < pointCount; i++) {
-            points[i] = POINTS[i].subtract(camera);
-        }
-        Vec3 hit = hitPos == null ? null : hitPos.subtract(camera);
+    private static void renderTrajectory(LevelSubmitContext context) {
+        Trajectory trajectory = ((FabricRenderState) context.levelState()).getData(TRAJECTORY);
+        if (trajectory == null) return;
+        Vec3[] points = trajectory.points();
+        Vec3 hit = trajectory.hit();
+        Color4f color = trajectory.color();
 
         context.submitNodeCollector().submitCustomGeometry(context.poseStack(), RenderTypes.lines(),
                 (pose, consumer) -> {

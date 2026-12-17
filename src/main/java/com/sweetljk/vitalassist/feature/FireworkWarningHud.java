@@ -19,7 +19,7 @@ public final class FireworkWarningHud {
         HudElementRegistry.attachElementAfter(
                 VanillaHudElements.HOTBAR,
                 Identifier.fromNamespaceAndPath(VitalAssistClient.MOD_ID, "firework_warning"),
-                (context, tickCounter) -> render(context)
+                FireworkWarningHud::render
         );
     }
 

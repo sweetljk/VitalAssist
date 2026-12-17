@@ -34,9 +34,9 @@ public class WidgetConfigAction extends WidgetConfigOption {
         button.setHoverStrings(action.getHoverText());
         button.setEnabled(action.isButtonEnabled());
         this.addButton(button, (clickedButton, mouseButton) -> {
-            if (mouseButton == 0 && action.isButtonEnabled()) {
-                action.runAction();
-            }
+            if (mouseButton != 0 || !action.isButtonEnabled()) return false;
+            action.runAction();
+            return true;
         });
 
         this.actionConfig = action;
@@ -44,12 +44,12 @@ public class WidgetConfigAction extends WidgetConfigOption {
     }
 
     @Override
-    public void render(GuiContext guiContext, int mouseX, int mouseY, boolean selected) {
+    public void render(GuiContext guiContext, boolean selected) {
         if (this.actionConfig != null && this.actionButton != null) {
             this.actionButton.setDisplayString(this.actionConfig.getButtonText());
             this.actionButton.setEnabled(this.actionConfig.isButtonEnabled());
         }
-        super.render(guiContext, mouseX, mouseY, selected);
+        super.render(guiContext, selected);
     }
 
     @Override

@@ -267,7 +267,7 @@ public final class Freecam {
         lastPitch = pitch;
         yaw += (float) deltaX;
         pitch += (float) deltaY;
-        pitch = Mth.clamp(pitch, -90.0F, 90.0F);
+        pitch = Math.clamp(pitch, -90.0F, 90.0F);
     }
 
     public static double getX(float tickDelta) {

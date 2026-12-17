@@ -4,11 +4,11 @@
 
 # VitalAssist
 
-**适用于 Fabric 26.3 的客户端生存辅助 Mod**
+**适用于 Minecraft 26.4 的 Fabric 客户端生存辅助 Mod**
 
 自动工具 / 自动进食 / 自动图腾 / 自由视角 / 珍珠抛物线 / 电影视角 / 聊天翻译 / 合乎周礼
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-62B47A.svg)](#)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.4-62B47A.svg)](#)
 [![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-%3E%3D0.20.1-DBB69C.svg)](#)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-25-orange.svg)](#)
@@ -24,7 +24,7 @@
 VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib** 提供统一的配置界面，所有功能均可独立开关，**默认全部关闭**，按需启用。
 
 - 纯客户端，服务器无需安装
-- 配置界面按 **全部 / 通用 / 辅助 / 视觉 / 聊天** 分类
+- 配置界面按 **全部 / 通用 / 辅助 / 视觉 / 聊天 / 电影视角** 分类
 - 支持快捷键绑定（默认 `Z + L` 打开设置）
 - 集成 DeepSeek，可实现「合乎周礼」文言化改写与中英聊天翻译
 - 音乐播放时挂机自动进入「电影视角」卡点运镜（歌词需 DangoMusic）
@@ -33,10 +33,7 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 
 ## 下载
 
-前往 [Releases](https://github.com/sweetljk/VitalAssist/releases) 下载最新版本：
-
-- **最新版本**：`VitalAssist-1.3.jar`
-- 直接下载：<https://github.com/sweetljk/VitalAssist/releases/download/v1.3/VitalAssist-1.3.jar>
+[下载 VitalAssist-1.4+26.4.jar](https://github.com/sweetljk/VitalAssist/releases/download/v1.4-26.4/VitalAssist-1.4%2B26.4.jar) · [查看本版发布说明](https://github.com/sweetljk/VitalAssist/releases/tag/v1.4-26.4) · [其他版本](https://github.com/sweetljk/VitalAssist/releases)
 
 ## 功能
 
@@ -55,7 +52,7 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 | 自动工具 | 挖掘时自动切换到背包中最快的工具 |
 | 自动进食 | 饥饿值或血量过低时自动进食 |
 | 自动图腾 | 自动将图腾装备到副手，支持潜影盒补货 |
-| 潜影盒补货 | 从潜影盒自动补充珍珠 / 烟花（需 Quick Shulker） |
+| 潜影盒补货 | 静默烟花缺货时从潜影盒取出烟花（需 Quick Shulker），图腾补货有独立开关 |
 | 无减速 | 关闭黏液块的移动减速效果 |
 
 ### 视觉
@@ -76,6 +73,7 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 | 合乎周礼 | 通过 DeepSeek 将发送的聊天改写为文言文风格 |
 | 语言翻译 | 通过 DeepSeek 将发送的聊天翻译为目标语言（默认英语） |
 | 命令补全屏蔽 | 在 Tab 补全中屏蔽指定命令 |
+| 观察者列表补全 | 在旁观模式的传送列表中显示其他旁观者 |
 
 ### 合乎周礼 / 语言翻译
 
@@ -109,7 +107,7 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 | 歌词 | 在下方黑边显示当前歌词与翻译 |
 | 其它 | 鼓点 FOV 脉冲、手持感抖动、隐藏原版 HUD、进出状态提示 |
 
-> **歌词与节拍依赖 [DangoMusic](https://modrinth.com/mod/dango-music)**。
+> **歌词与节拍依赖 [DangoMusic](https://github.com/Sorihiko/DangoMusic/releases)**。
 > 歌词通过 DangoMusic 的网易云歌词接口获取，需要联网；未安装 DangoMusic 或该歌曲取不到歌词时，
 > 歌词区留空但不影响运镜。自动进入同样要求 DangoMusic 正在播放音乐。
 > 想显示歌词请安装 DangoMusic 并让它播放歌曲。
@@ -121,8 +119,8 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 
 ## 安装
 
-1. 安装 **Fabric Loader** `>= 0.20.1`（Minecraft `26.3`）
-2. 将 `VitalAssist-1.3.jar` 放入 `.minecraft/mods`
+1. 为 Minecraft `26.4` 安装 **Fabric Loader** `>= 0.20.1`，使用 Java 25
+2. 将 `VitalAssist-1.4+26.4.jar` 放入该实例的 `mods` 文件夹
 3. 安装依赖 Mod（见下表）
 4. 启动游戏，按 `Z + L` 打开配置界面
 
@@ -130,17 +128,17 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 
 | Mod | 是否必需 | 说明 |
 |---|---|---|
-| [Fabric API](https://modrinth.com/mod/fabric-api) | 必需 | `0.167.0+26.3` 或更新 |
-| [malilib](https://modrinth.com/mod/malilib) | 必需 | 提供配置界面 |
-| [Mod Menu](https://modrinth.com/mod/modmenu) | 推荐 | 便于管理配置 |
-| Quick Shulker | 可选 | 潜影盒补货功能需要 |
-| [DangoMusic](https://modrinth.com/mod/dango-music) | 可选 | 电影视角的音乐节拍与歌词来源；未安装时手动进入仍可用，但不会自动触发 |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | 必需 | `0.169.4+26.4` 或更新的 26.4 版 |
+| [MaLiLib](https://modrinth.com/mod/malilib/version/gWgYWYFw) | 必需 | 本次使用 `0.31.0` |
+| [Mod Menu](https://modrinth.com/mod/modmenu/version/hlDwy5VJ) | 必需 | 本次使用 `22.0.0-rc.1` |
+| [Quick Shulker Multi](https://github.com/EnderPhantomWing/quickshulker-multi/releases) | 可选 | 潜影盒补货需要兼容 26.4 的版本 |
+| [DangoMusic](https://github.com/Sorihiko/DangoMusic/releases) | 可选 | 自动运镜、节拍与歌词需要兼容 26.4 的版本，未安装仍可手动运镜 |
 
 ## 配置
 
 配置入口：按 `Z + L`（可在「打开设置菜单」中修改），或通过 Mod Menu 进入。
 
-界面顶部分为五个分类按钮：
+界面顶部有六个分类按钮。
 
 - **全部** — 显示所有配置项
 - **通用** — 打开设置菜单、静默烟花、豪气冲天
@@ -151,12 +149,13 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 
 ## 从源码构建
 
+请先将 `JAVA_HOME` 指向 JDK 25 的安装目录。Windows 使用 `gradlew.bat build`，其他系统运行以下命令。
+
 ```bash
-# 需要 JDK 25
 ./gradlew build
 ```
 
-产物位于 `build/libs/VitalAssist-1.3.jar`。
+产物位于 `build/libs/VitalAssist-1.4+26.4.jar`。带 `-sources` 的文件是源码包，无需放进游戏。
 
 ## 来源与致谢
 

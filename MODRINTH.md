@@ -1,6 +1,6 @@
 # VitalAssist
 
-A client-side survival utility mod for Fabric 26.3. Provides various quality-of-life features with a configurable GUI and hotkeys via malilib.
+A client-side survival utility mod for Minecraft 26.4 on Fabric. Provides various quality-of-life features with a configurable GUI and hotkeys via malilib.
 
 ## Features
 
@@ -22,7 +22,7 @@ A client-side survival utility mod for Fabric 26.3. Provides various quality-of-
 | **Cinematic Camera** | Idle- or hotkey-triggered beat-synced camera shots with letterbox bars, transitions, wildlife focus and lyrics while music plays (needs DangoMusic) |
 | **Command Completion Filter** | Block specified commands from tab completion |
 | **Hide Entity Health** | Blocks FZ datapack health display under entity nametags |
-| **Shulker Restock** | Auto-restock pearls/fireworks from shulkers (requires Quick Shulker) |
+| **Shulker Restock** | Restock silent fireworks and totems from shulker boxes (requires a compatible Quick Shulker build) |
 
 ## License
 
@@ -31,18 +31,18 @@ Released under the MIT License. See `LICENSE`.
 ## Dependencies
 
 - **Fabric Loader** >= 0.20.1
-- **Fabric API** (latest 0.167.0+26.3 recommended)
-- **malilib** (required — provides config UI)
-- **Mod Menu** (recommended for easy config management)
+- **Fabric API** (0.169.4+26.4 or newer for 26.4)
+- **MaLiLib** (required, tested with 0.31.0)
+- **Mod Menu** (required, tested with 22.0.0-rc.1)
 - **Quick Shulker** (optional — needed for shulker restock)
 - **DangoMusic** (optional — supplies the music playback, beat grid and lyrics used by the Cinematic Camera; auto-entry needs it playing, and lyrics are fetched from its NetEase lyric API)
 
 ## Installation
 
-1. Install Fabric Loader
-2. Place the mod jar in `.minecraft/mods`
-3. Download **malilib** and place it in the mods folder
-4. (Optional) Install Mod Menu and/or Quick Shulker
+1. Install Fabric Loader for Minecraft 26.4 and use Java 25
+2. Place `VitalAssist-1.4+26.4.jar` in the instance's `mods` folder
+3. Add **Fabric API**, **MaLiLib** and **Mod Menu** to that folder
+4. Optionally add compatible versions of Quick Shulker or DangoMusic
 5. Launch the game and press `Z + L` to open the config menu
 
 ## Configuration

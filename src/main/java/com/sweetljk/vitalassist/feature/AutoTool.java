@@ -23,7 +23,7 @@ public final class AutoTool {
             return;
         }
 
-        if (!client.mouseHandler.isLeftPressed()) {
+        if (!client.options.keyAttack.isDown()) {
             if (previousSlot != -1) stopMining();
             return;
         }

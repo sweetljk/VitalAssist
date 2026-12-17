@@ -31,8 +31,9 @@
     "vitalassist.compat.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader_min_version}",
-    "fabric-api": "*",
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": ">=${fabric_api_version}",
+    "java": ">=25",
     "malilib": "*",
     "modmenu": "*",
     "minecraft": "${minecraft_version}"

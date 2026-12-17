@@ -1,6 +1,6 @@
 # VitalAssist
 
-**A client-side survival utility mod for Fabric 26.3** — no server installation required.
+**A client-side survival utility mod for Minecraft 26.4 on Fabric** — no server installation required.
 
 **Short summary (for the CurseForge "Summary" field):**
 > Client-side survival QoL for Fabric: auto tool/eat/totem, freecam, pearl trajectory, warnings, chat rewriting & translation via DeepSeek, and a beat-synced cinematic camera with lyrics.
@@ -20,7 +20,7 @@ Open the config with `Z + L` (rebindable), or through Mod Menu.
 - **Auto Tool** — switches to the fastest hotbar tool when you start mining; can also pull a suitable tool out of your inventory and switch back afterwards.
 - **Auto Eat** — eats when hunger or health drops below configurable thresholds.
 - **Auto Totem** — moves totems to your offhand, with optional shulker-box restocking when your count runs low.
-- **Shulker Restock** — automatically refills pearls and fireworks from hotbar shulker boxes *(requires Quick Shulker)*.
+- **Shulker Restock** — replenishes fireworks for silent use and supports separate totem restocking *(requires a compatible Quick Shulker build)*.
 - **No Slow** — removes the slime-block movement slowdown.
 
 ### Visual
@@ -62,9 +62,9 @@ The headline feature. While music is playing, stop touching the keyboard and mou
 | Mod | Required | Notes |
 |---|---|---|
 | Fabric Loader | Yes | 0.20.1 or newer |
-| Fabric API | Yes | 0.167.0+26.3 recommended |
-| malilib | Yes | Provides the config screen |
-| Mod Menu | Recommended | Convenient access to settings |
+| Fabric API | Yes | 0.169.4+26.4 or newer for 26.4 |
+| MaLiLib | Yes | Tested with 0.31.0 |
+| Mod Menu | Yes | Tested with 22.0.0-rc.1 |
 | DangoMusic | Optional | Needed for Cinematic Camera music, beats and lyrics |
 | Quick Shulker | Optional | Needed for shulker restocking |
 
@@ -91,7 +91,7 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，所有功能都�
 - **自动工具** — 挖掘时自动切到背包里最快的工具，也可以临时从背包换出，用完切回。
 - **自动吃** — 饥饿值或血量低于设定阈值时自动进食。
 - **自动图腾** — 自动把图腾换到副手，数量不足时可以从潜影盒补货。
-- **潜影盒补货** — 从快捷栏潜影盒自动补充珍珠与烟花 *（需要 Quick Shulker）*。
+- **潜影盒补货** — 静默烟花缺货时自动取出烟花，图腾补货可独立开启 *（需要兼容的 Quick Shulker）*。
 - **无减速** — 取消黏液块的移动减速。
 
 ### 视觉
@@ -133,9 +133,9 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，所有功能都�
 | Mod | 是否必需 | 说明 |
 |---|---|---|
 | Fabric Loader | 必需 | 0.20.1 或更新 |
-| Fabric API | 必需 | 建议 0.167.0+26.3 |
-| malilib | 必需 | 提供配置界面 |
-| Mod Menu | 推荐 | 方便进设置 |
+| Fabric API | 必需 | 0.169.4+26.4 或更新的 26.4 版 |
+| MaLiLib | 必需 | 已测试 0.31.0 |
+| Mod Menu | 必需 | 已测试 22.0.0-rc.1 |
 | DangoMusic | 可选 | 电影视角的音乐、节拍与歌词来源 |
 | Quick Shulker | 可选 | 潜影盒补货需要 |
 

@@ -1,6 +1,5 @@
 package com.sweetljk.vitalassist.mixin;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +21,7 @@ import com.sweetljk.vitalassist.cine.CineOverlay;
 public abstract class CineHudMixin {
 
     @Inject(method = "extractRenderState", at = @At("RETURN"), require = 1, remap = false)
-    private void vitalassist$cineOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void vitalassist$cineOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!CineDirector.isActive()) return;
         CineOverlay.render(graphics);
     }
