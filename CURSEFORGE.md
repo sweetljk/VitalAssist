@@ -1,6 +1,6 @@
 # VitalAssist
 
-**A client-side survival utility mod for Minecraft 26.4 on Fabric** — no server installation required.
+**A client-side survival utility mod for Minecraft 26.4.1 on Fabric** — no server installation required.
 
 **Short summary (for the CurseForge "Summary" field):**
 > Client-side survival QoL for Fabric: auto tool/eat/totem, freecam, pearl trajectory, warnings, chat rewriting & translation via DeepSeek, and a beat-synced cinematic camera with lyrics.
@@ -62,9 +62,9 @@ The headline feature. While music is playing, stop touching the keyboard and mou
 | Mod | Required | Notes |
 |---|---|---|
 | Fabric Loader | Yes | 0.20.1 or newer |
-| Fabric API | Yes | 0.169.4+26.4 or newer for 26.4 |
-| MaLiLib | Yes | Tested with 0.31.0 |
-| Mod Menu | Yes | Tested with 22.0.0-rc.1 |
+| Fabric API | Yes | 0.170.1+26.4.1 or newer for 26.4.1 |
+| MaLiLib | Yes | Tested with 0.31.1 |
+| Mod Menu | Yes | Tested with 22.0.0-rc.3 |
 | DangoMusic | Optional | Needed for Cinematic Camera music, beats and lyrics |
 | Quick Shulker | Optional | Needed for shulker restocking |
 
@@ -133,9 +133,9 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，所有功能都�
 | Mod | 是否必需 | 说明 |
 |---|---|---|
 | Fabric Loader | 必需 | 0.20.1 或更新 |
-| Fabric API | 必需 | 0.169.4+26.4 或更新的 26.4 版 |
-| MaLiLib | 必需 | 已测试 0.31.0 |
-| Mod Menu | 必需 | 已测试 22.0.0-rc.1 |
+| Fabric API | 必需 | 0.170.1+26.4.1 或更新的 26.4.1 版 |
+| MaLiLib | 必需 | 已测试 0.31.1 |
+| Mod Menu | 必需 | 已测试 22.0.0-rc.3 |
 | DangoMusic | 可选 | 电影视角的音乐、节拍与歌词来源 |
 | Quick Shulker | 可选 | 潜影盒补货需要 |
 

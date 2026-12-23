@@ -1,6 +1,6 @@
 # VitalAssist
 
-A client-side survival utility mod for Minecraft 26.4 on Fabric. Provides various quality-of-life features with a configurable GUI and hotkeys via malilib.
+A client-side survival utility mod for Minecraft 26.4.1 on Fabric. Provides various quality-of-life features with a configurable GUI and hotkeys via malilib.
 
 ## Features
 
@@ -31,16 +31,16 @@ Released under the MIT License. See `LICENSE`.
 ## Dependencies
 
 - **Fabric Loader** >= 0.20.1
-- **Fabric API** (0.169.4+26.4 or newer for 26.4)
-- **MaLiLib** (required, tested with 0.31.0)
-- **Mod Menu** (required, tested with 22.0.0-rc.1)
+- **Fabric API** (0.170.1+26.4.1 or newer for 26.4.1)
+- **MaLiLib** (required, tested with 0.31.1)
+- **Mod Menu** (required, tested with 22.0.0-rc.3)
 - **Quick Shulker** (optional — needed for shulker restock)
 - **DangoMusic** (optional — supplies the music playback, beat grid and lyrics used by the Cinematic Camera; auto-entry needs it playing, and lyrics are fetched from its NetEase lyric API)
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 26.4 and use Java 25
-2. Place `VitalAssist-1.4+26.4.jar` in the instance's `mods` folder
+1. Install Fabric Loader for Minecraft 26.4.1 and use Java 25
+2. Place `VitalAssist-1.4+26.4.1.jar` in the instance's `mods` folder
 3. Add **Fabric API**, **MaLiLib** and **Mod Menu** to that folder
 4. Optionally add compatible versions of Quick Shulker or DangoMusic
 5. Launch the game and press `Z + L` to open the config menu

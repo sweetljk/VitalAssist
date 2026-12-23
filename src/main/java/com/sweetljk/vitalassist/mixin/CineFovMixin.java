@@ -16,7 +16,8 @@ public abstract class CineFovMixin {
         if (!CineDirector.isActive()) return;
         float offset = CineDirector.fovOffsetDeg(partialTick);
         if (offset != 0f) {
-            cir.setReturnValue(cir.getReturnValue() + offset);
+            // 26.4.1 已限制原版视野，叠加运镜效果后也要遵守同一上限。
+            cir.setReturnValue(Math.min(Camera.MAX_FOV, cir.getReturnValue() + offset));
         }
     }
 }

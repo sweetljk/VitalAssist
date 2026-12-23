@@ -4,11 +4,11 @@
 
 # VitalAssist
 
-**适用于 Minecraft 26.4 的 Fabric 客户端生存辅助 Mod**
+**适用于 Minecraft 26.4.1 的 Fabric 客户端生存辅助 Mod**
 
 自动工具 / 自动进食 / 自动图腾 / 自由视角 / 珍珠抛物线 / 电影视角 / 聊天翻译 / 合乎周礼
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.4-62B47A.svg)](#)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1-62B47A.svg)](#)
 [![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-%3E%3D0.20.1-DBB69C.svg)](#)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-25-orange.svg)](#)
@@ -33,7 +33,7 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 
 ## 下载
 
-[下载 VitalAssist-1.4+26.4.jar](https://github.com/sweetljk/VitalAssist/releases/download/v1.4-26.4/VitalAssist-1.4%2B26.4.jar) · [查看本版发布说明](https://github.com/sweetljk/VitalAssist/releases/tag/v1.4-26.4) · [其他版本](https://github.com/sweetljk/VitalAssist/releases)
+[下载 VitalAssist-1.4+26.4.1.jar](https://github.com/sweetljk/VitalAssist/releases/download/v1.4-26.4.1/VitalAssist-1.4%2B26.4.1.jar) · [查看本版发布说明](https://github.com/sweetljk/VitalAssist/releases/tag/v1.4-26.4.1) · [其他版本](https://github.com/sweetljk/VitalAssist/releases)
 
 ## 功能
 
@@ -119,8 +119,8 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 
 ## 安装
 
-1. 为 Minecraft `26.4` 安装 **Fabric Loader** `>= 0.20.1`，使用 Java 25
-2. 将 `VitalAssist-1.4+26.4.jar` 放入该实例的 `mods` 文件夹
+1. 为 Minecraft `26.4.1` 安装 **Fabric Loader** `>= 0.20.1`，使用 Java 25
+2. 将 `VitalAssist-1.4+26.4.1.jar` 放入该实例的 `mods` 文件夹
 3. 安装依赖 Mod（见下表）
 4. 启动游戏，按 `Z + L` 打开配置界面
 
@@ -128,11 +128,11 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 
 | Mod | 是否必需 | 说明 |
 |---|---|---|
-| [Fabric API](https://modrinth.com/mod/fabric-api) | 必需 | `0.169.4+26.4` 或更新的 26.4 版 |
-| [MaLiLib](https://modrinth.com/mod/malilib/version/gWgYWYFw) | 必需 | 本次使用 `0.31.0` |
-| [Mod Menu](https://modrinth.com/mod/modmenu/version/hlDwy5VJ) | 必需 | 本次使用 `22.0.0-rc.1` |
-| [Quick Shulker Multi](https://github.com/EnderPhantomWing/quickshulker-multi/releases) | 可选 | 潜影盒补货需要兼容 26.4 的版本 |
-| [DangoMusic](https://github.com/Sorihiko/DangoMusic/releases) | 可选 | 自动运镜、节拍与歌词需要兼容 26.4 的版本，未安装仍可手动运镜 |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | 必需 | `0.170.1+26.4.1` 或更新的 26.4.1 版 |
+| [MaLiLib](https://modrinth.com/mod/malilib/version/yh6oUbFh) | 必需 | 本次使用 `0.31.1` |
+| [Mod Menu](https://modrinth.com/mod/modmenu/version/YGfRZrvk) | 必需 | 本次使用 `22.0.0-rc.3` |
+| [Quick Shulker Multi](https://github.com/EnderPhantomWing/quickshulker-multi/releases) | 可选 | 潜影盒补货需要兼容 26.4.1 的版本 |
+| [DangoMusic](https://github.com/Sorihiko/DangoMusic/releases) | 可选 | 自动运镜、节拍与歌词需要兼容 26.4.1 的版本，未安装仍可手动运镜 |
 
 ## 配置
 
@@ -155,7 +155,7 @@ VitalAssist 是一个纯客户端的 Fabric 生存辅助 Mod，基于 **malilib*
 ./gradlew build
 ```
 
-产物位于 `build/libs/VitalAssist-1.4+26.4.jar`。带 `-sources` 的文件是源码包，无需放进游戏。
+产物位于 `build/libs/VitalAssist-1.4+26.4.1.jar`。带 `-sources` 的文件是源码包，无需放进游戏。
 
 ## 来源与致谢
 
